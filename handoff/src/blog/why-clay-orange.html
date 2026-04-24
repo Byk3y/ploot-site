@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Why clay orange, and why a blob — Ploot blog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
+<link rel="stylesheet" href="../colors_and_type.css?v=1">
+<style>
+  html, body { margin: 0; background: var(--bg); color: var(--fg1); font-family: var(--font-sans); }
+  * { box-sizing: border-box; }
+  a { color: var(--fg1); text-decoration: underline; text-decoration-color: var(--ploot-clay-300); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--primary); }
+
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border-ink);
+  }
+  .nav-inner {
+    max-width: 760px; margin: 0 auto;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 24px; font-weight: 600;
+    letter-spacing: -0.02em; font-variation-settings: "SOFT" 60;
+    text-decoration: none; color: var(--fg1);
+  }
+  .nav-logo img { width: 30px; height: 30px; }
+  .nav-back {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--fg2); text-decoration: none;
+  }
+  .nav-back:hover { color: var(--primary); }
+
+  article {
+    max-width: 680px; margin: 0 auto;
+    padding: 72px 32px 96px;
+  }
+  @media (max-width: 560px) { article { padding: 48px 20px 64px; } }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--ploot-clay-100);
+    color: var(--ploot-clay-700);
+    border: 1.5px solid var(--border-ink);
+    border-radius: var(--r-full);
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  article h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 20px 0 20px;
+    font-variation-settings: "SOFT" 60, "opsz" 144;
+  }
+  article h1 em {
+    font-style: italic; font-variation-settings: "SOFT" 100;
+    color: var(--primary);
+  }
+
+  .meta {
+    display: flex; gap: 12px; align-items: center;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--fg3); letter-spacing: 0.08em; text-transform: uppercase;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .meta .author {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--fg1);
+  }
+  .meta .dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--ploot-butter-300);
+    border: 1.5px solid var(--border-ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 10px;
+    color: var(--ploot-ink-800);
+  }
+
+  article p {
+    font-size: 18px; line-height: 1.65;
+    color: var(--fg1);
+    margin: 0 0 24px;
+  }
+  article p.lede {
+    font-family: var(--font-display);
+    font-size: 24px; line-height: 1.45;
+    color: var(--fg2);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 80, "opsz" 100;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+  }
+
+  article h2 {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.15;
+    margin: 56px 0 20px;
+    font-variation-settings: "SOFT" 50;
+  }
+
+  article blockquote {
+    margin: 32px 0;
+    padding: 20px 28px;
+    background: var(--ploot-butter-100);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 20px; line-height: 1.45;
+    color: var(--fg1);
+    font-variation-settings: "SOFT" 100;
+  }
+
+  article figure {
+    margin: 40px 0;
+    padding: 32px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-ink);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-pop);
+    text-align: center;
+  }
+  article figure img { max-width: 60%; height: auto; }
+  article figcaption {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-style: italic; color: var(--fg3);
+    font-size: 14px;
+    font-variation-settings: "SOFT" 100;
+  }
+
+  .swatches {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 10px; margin: 24px 0 32px;
+  }
+  .swatch {
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--border-ink);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-pop);
+    display: flex; align-items: flex-end;
+    padding: 8px;
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: 0.04em;
+  }
+
+  article code {
+    font-family: var(--font-mono);
+    background: var(--bg-sunken);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  .endmark {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 2px solid var(--border);
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--fg3);
+    font-variation-settings: "SOFT" 100;
+  }
+
+  .subscribe {
+    margin-top: 64px;
+    padding: 32px;
+    background: var(--ploot-clay-100);
+    border: 2px solid var(--border-ink);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-pop-lg);
+    text-align: center;
+  }
+  .subscribe h3 {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.1;
+    margin: 0 0 10px;
+    font-variation-settings: "SOFT" 60;
+  }
+  .subscribe p {
+    font-size: 15px; color: var(--fg2); margin: 0 0 20px;
+  }
+  .subscribe a {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--ploot-ink-800);
+    color: var(--ploot-ink-50);
+    border: 2px solid var(--border-ink);
+    border-radius: var(--r-md);
+    font-family: var(--font-sans);
+    font-weight: 600; font-size: 15px;
+    text-decoration: none;
+    box-shadow: var(--shadow-pop);
+    transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast);
+  }
+  .subscribe a:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop-lg); color: var(--ploot-ink-50); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/logo-mark.svg" alt="Ploot" />
+      <span>Ploot</span>
+    </a>
+    <a href="../blog.html" class="nav-back">← all posts</a>
+  </div>
+</nav>
+
+<article>
+  <span class="tag">story</span>
+  <h1>Why <em>clay orange</em>, and why a blob.</h1>
+  <div class="meta">
+    <span class="author"><span class="dot">L</span> Lena</span>
+    <span>·</span>
+    <span>apr 22, 2026</span>
+    <span>·</span>
+    <span>7 min read</span>
+  </div>
+
+  <p class="lede">Picking a primary color is the single most-argued-about decision in a design system. For Ploot, we spent three weeks on it. Here's how we landed on <code>#ff6b35</code> — and why the mascot has a sprout on his head.</p>
+
+  <p>When we started Ploot, the brief was stupidly short: <em>a task app that isn't mean to you.</em> That's it. Everything after that — the typefaces, the radii, the stamped shadow, the mascot — came out of trying to build a thing that felt like it liked you back.</p>
+
+  <p>But you can't ship a vibe. Eventually you have to pick a color.</p>
+
+  <h2>The graveyard of productivity blues</h2>
+
+  <p>Every task app on the App Store is one of four colors: Todoist red, Things blue, Notion grey, or Apple Reminders orange. The defaults of the category. They all say <em>I am a serious productivity tool</em>, which is a thing we explicitly did not want to say.</p>
+
+  <p>We started with pink. Then we tried forest green (too calm, felt like a wellness app). Then deep purple (too moody, felt like a crypto wallet). Then yellow — <em>god</em>, yellow is hard. Yellow only works at two saturations, both of which make the app look like a construction sign.</p>
+
+  <blockquote>The problem with picking a brand color is that you're not picking a color. You're picking a feeling and hoping the color carries it.</blockquote>
+
+  <p>The breakthrough came on a Tuesday at a pottery studio. One of us (Lena) was making a bad bowl. The clay was the exact warm, slightly-burnt orange of terracotta before it gets fired. Warm without being cozy. Bright without being loud. Cheerful without being dumb.</p>
+
+  <p>We photographed the bowl. We color-picked it. We shifted it 4° warmer. That's <code>#ff6b35</code>.</p>
+
+  <div class="swatches">
+    <div class="swatch" style="background: #fff5ed; color: #8a2d0f;">50</div>
+    <div class="swatch" style="background: #ffc9a6; color: #8a2d0f;">200</div>
+    <div class="swatch" style="background: #ff6b35; color: #fff;">500</div>
+    <div class="swatch" style="background: #b83d14; color: #fff;">700</div>
+    <div class="swatch" style="background: #4a1807; color: #fff;">900</div>
+  </div>
+
+  <h2>But why a blob?</h2>
+
+  <p>A mascot is a risk. Most brand strategists will tell you not to use one — they age badly, they complicate licensing, they don't scale to enterprise. All of which is true.</p>
+
+  <p>We used one anyway, for one reason: if you put a face on something, people stop being mad at it when it fails.</p>
+
+  <figure>
+    <img src="../assets/mascot-ploot.svg" alt="Ploot the mascot" />
+    <figcaption>— ploot, approximately actual size on a phone screen</figcaption>
+  </figure>
+
+  <p>Think about the little paperclip in Word. Everyone hated Clippy, but in hindsight, we hated him the way you hate a well-meaning roommate. He had a name. When he screwed up, you rolled your eyes — you didn't file a bug report with the Office team. That's a huge user-experience cheat code, and most modern apps have abandoned it.</p>
+
+  <p>Ploot is a round orange blob with a sprout on his head. The sprout is the point. It tells you he's alive. It tells you he's growing. It tells you he's a little weird. Those three things are the whole brand, distilled into one green squiggle.</p>
+
+  <h2>What the color actually does</h2>
+
+  <p>In the app, clay-orange is <em>rare.</em> This surprises people. The primary brand color shows up on maybe 8% of pixels — the FAB button, the checkbox when you're about to tick it urgent, the logo, a few accent stripes. Everything else is cream, ink, and the four accent palettes.</p>
+
+  <p>This is on purpose. Primary colors that cover half the screen stop feeling primary. They become wallpaper. We wanted every time you see clay-orange to <em>mean</em> something — either "this is a thing you can do" or "this is a thing we're telling you about."</p>
+
+  <p>The rule, roughly: <strong>clay = intention, cream = surface, ink = structure.</strong> Everything else is flavor.</p>
+
+  <h2>The lesson, such as it is</h2>
+
+  <p>Picking a brand color isn't really about the color. It's about writing down what you want the thing to feel like, and then finding the hex code that fits that sentence. Our sentence was "warm but not soft, cheerful but not naive, human but not cute."</p>
+
+  <p>Terracotta, as it turns out, is the color of that sentence.</p>
+
+  <p>And a blob with a sprout is its mascot.</p>
+
+  <div class="endmark">— lena · ploot is shipping any day now. join the waitlist <a href="../index.html#waitlist">here</a>.</div>
+
+  <div class="subscribe">
+    <h3>Get the next one in your inbox.</h3>
+    <p>We post irregularly. One email per post. Zero other emails.</p>
+    <a href="../index.html#waitlist">Sign me up</a>
+  </div>
+</article>
+
+<footer style="background: var(--ploot-ink-100); border-top: 2px solid var(--border-ink); padding: 32px; text-align: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg3);">
+  <div>© 2026 Ploot · made with clay &amp; sprout</div>
+</footer>
+
+</body>
+</html>

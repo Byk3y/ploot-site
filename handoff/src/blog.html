@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ploot — the blog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="stylesheet" href="colors_and_type.css?v=1">
+<style>
+  html, body { margin: 0; background: var(--bg); color: var(--fg1); font-family: var(--font-sans); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border-ink);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  @media (max-width: 720px) { .nav-inner { padding: 12px 20px; } }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 26px; font-weight: 600;
+    letter-spacing: -0.02em; font-variation-settings: "SOFT" 60;
+  }
+  .nav-logo img { width: 32px; height: 32px; }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a { padding: 8px 14px; border-radius: var(--r-sm); font-size: 14px; font-weight: 500; color: var(--fg2); }
+  .nav-links a:hover { color: var(--fg1); background: var(--bg-sunken); }
+  .nav-cta {
+    padding: 8px 14px !important;
+    border: 2px solid var(--border-ink);
+    background: var(--bg-elevated);
+    font-size: 13px !important; font-weight: 600 !important;
+    color: var(--fg1) !important;
+    box-shadow: var(--shadow-pop);
+    transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-pop-lg); background: var(--bg-elevated) !important; }
+  @media (max-width: 640px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+  /* Blog index */
+  .blog-hero {
+    max-width: 1120px; margin: 0 auto;
+    padding: 72px 40px 48px;
+    border-bottom: 2px solid var(--border-ink);
+  }
+  @media (max-width: 720px) { .blog-hero { padding: 48px 20px 32px; } }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg2);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--primary); }
+
+  .blog-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    margin: 16px 0 20px;
+    font-variation-settings: "SOFT" 60, "opsz" 144;
+  }
+  .blog-hero h1 em {
+    font-style: italic;
+    font-variation-settings: "SOFT" 100;
+    color: var(--primary);
+  }
+  .blog-hero p {
+    font-size: 19px; color: var(--fg2); line-height: 1.5; max-width: 640px; margin: 0;
+  }
+
+  .posts {
+    max-width: 1120px; margin: 0 auto;
+    padding: 56px 40px 96px;
+  }
+  @media (max-width: 720px) { .posts { padding: 40px 20px 64px; } }
+
+  /* Featured (first) post — big */
+  .post-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: stretch;
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 2px solid var(--border);
+  }
+  @media (max-width: 860px) {
+    .post-feature { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .post-feature-visual {
+    background: var(--ploot-clay-100);
+    border: 2px solid var(--border-ink);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-pop-lg);
+    padding: 48px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-feature-visual::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url('assets/pattern-doodles.svg');
+    background-size: 240px 240px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .post-feature-visual img {
+    position: relative; width: 72%; max-width: 320px;
+    animation: float-mascot 5s ease-in-out infinite;
+  }
+  @keyframes float-mascot {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+  .post-feature-text { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .post-feature-text .meta {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg3);
+    display: flex; gap: 12px;
+  }
+  .post-feature-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 0;
+    font-variation-settings: "SOFT" 60, "opsz" 100;
+  }
+  .post-feature-text h2 em {
+    font-style: italic; font-variation-settings: "SOFT" 100;
+    color: var(--primary);
+  }
+  .post-feature-text p {
+    font-size: 17px; color: var(--fg2); line-height: 1.55; margin: 0;
+  }
+  .read-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 15px; color: var(--fg1);
+    align-self: flex-start;
+  }
+  .read-link .arrow {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-spring);
+  }
+  .read-link:hover .arrow { transform: translateX(4px); }
+
+  /* Grid of posts */
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 960px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .post-grid { grid-template-columns: 1fr; } }
+
+  .post-card {
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-ink);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-pop);
+    padding: 24px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base);
+  }
+  .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop-lg); }
+  .post-card .tag {
+    align-self: flex-start;
+    padding: 3px 10px;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    border-radius: var(--r-full);
+    border: 1.5px solid var(--border-ink);
+  }
+  .tag-build { background: var(--ploot-sky-100); color: var(--ploot-sky-500); }
+  .tag-craft { background: var(--ploot-butter-100); color: #7a5a00; }
+  .tag-story { background: var(--ploot-clay-100); color: var(--ploot-clay-700); }
+  .tag-notes { background: var(--ploot-forest-100); color: var(--ploot-forest-700); }
+  .post-card h3 {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 500;
+    letter-spacing: -0.015em; line-height: 1.12;
+    margin: 0;
+    font-variation-settings: "SOFT" 60, "opsz" 100;
+  }
+  .post-card p {
+    font-size: 14px; line-height: 1.5; color: var(--fg2); margin: 0;
+    flex: 1;
+  }
+  .post-card .row {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--fg3); letter-spacing: 0.08em; text-transform: uppercase;
+    padding-top: 14px; border-top: 1.5px solid var(--border);
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--ploot-ink-100);
+    border-top: 2px solid var(--border-ink);
+    padding: 48px 40px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--fg3);
+  }
+  .footer a { color: var(--fg2); }
+  .footer a:hover { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-mark.svg" alt="Ploot" />
+      <span>Ploot</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#features">features</a>
+      <a href="index.html#pricing">pricing</a>
+      <a href="blog.html">blog</a>
+      <a href="index.html#waitlist" class="nav-cta">join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<section class="blog-hero">
+  <span class="eyebrow">the blog</span>
+  <h1>Notes from inside <em>the blob.</em></h1>
+  <p>Build diaries, design opinions, app-shipping anxiety. Irregular posting schedule. No SEO-brained listicles. Written by two humans and approved by one mascot.</p>
+</section>
+
+<div class="posts">
+  <!-- Featured (most recent) -->
+  <article class="post-feature">
+    <a href="blog/why-clay-orange.html" class="post-feature-visual">
+      <img src="assets/mascot-ploot.svg" alt="Ploot the mascot" />
+    </a>
+    <div class="post-feature-text">
+      <div class="meta">
+        <span>apr 22, 2026</span>
+        <span>·</span>
+        <span>7 min read</span>
+      </div>
+      <h2><a href="blog/why-clay-orange.html">Why <em>clay orange</em>, and why a blob.</a></h2>
+      <p>Picking a primary color is the single most-argued-about decision in a design system. Here's how we landed on <code style="font-family: var(--font-mono); font-size: 14px; background: var(--bg-sunken); padding: 2px 6px; border-radius: 4px;">#ff6b35</code> — and why Ploot himself has a sprout on his head.</p>
+      <a href="blog/why-clay-orange.html" class="read-link">read the post <span class="arrow">→</span></a>
+    </div>
+  </article>
+
+  <!-- Grid -->
+  <div class="post-grid">
+    <a class="post-card" href="#">
+      <span class="tag tag-craft">craft</span>
+      <h3>The stamped button (and why it presses down).</h3>
+      <p>A 2-pixel shadow and a 2-pixel offset does something your brain can't ignore. Here's the math, the CSS, and the reason cheap plastic Amazon buttons never feel right.</p>
+      <div class="row"><span>apr 14, 2026</span><span>4 min</span></div>
+    </a>
+
+    <a class="post-card" href="#">
+      <span class="tag tag-story">story</span>
+      <h3>We built a to-do app. Again. In 2026.</h3>
+      <p>Everyone makes fun of the to-do app. There are hundreds of them. So why did we make another one? Short version: the existing ones are mean to you.</p>
+      <div class="row"><span>apr 08, 2026</span><span>6 min</span></div>
+    </a>
+
+    <a class="post-card" href="#">
+      <span class="tag tag-build">build</span>
+      <h3>Shipping the check animation.</h3>
+      <p>The satisfying "thunk" when you tick a box is 47 lines of SVG stroke-dash, one spring curve, and an expanding success ring. Breakdown with code.</p>
+      <div class="row"><span>mar 31, 2026</span><span>5 min</span></div>
+    </a>
+
+    <a class="post-card" href="#">
+      <span class="tag tag-craft">craft</span>
+      <h3>Cocoa, not black: a case for warm dark mode.</h3>
+      <p>Every app turns midnight-blue at night. We made ours chocolate. Here's why pure black is a design cop-out — and what warm dark gets you instead.</p>
+      <div class="row"><span>mar 22, 2026</span><span>6 min</span></div>
+    </a>
+
+    <a class="post-card" href="#">
+      <span class="tag tag-notes">notes</span>
+      <h3>The copy doc (every line of microcopy in Ploot).</h3>
+      <p>Every empty state. Every placeholder. Every push notification. All of it, in one scrollable document. Borrow freely.</p>
+      <div class="row"><span>mar 15, 2026</span><span>3 min</span></div>
+    </a>
+
+    <a class="post-card" href="#">
+      <span class="tag tag-story">story</span>
+      <h3>Naming a startup when every domain is gone.</h3>
+      <p>Ploot isn't a real word. That was the point. A short, useless exercise in brand naming after the seventh "that one's taken."</p>
+      <div class="row"><span>mar 02, 2026</span><span>4 min</span></div>
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>© 2026 Ploot · made with clay &amp; sprout · <a href="index.html">back to the site</a></div>
+</footer>
+
+</body>
+</html>
