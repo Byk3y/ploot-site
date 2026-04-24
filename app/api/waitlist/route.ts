@@ -1,9 +1,18 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { getSupabaseAdmin } from "@/lib/supabase";
+
+export const runtime = "nodejs";
 
 const Payload = z.object({
   email: z.string().trim().toLowerCase().email(),
 });
+
+function clientIp(req: Request): string | null {
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",")[0]?.trim() ?? null;
+  return req.headers.get("x-real-ip");
+}
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -25,39 +34,27 @@ export async function POST(req: Request) {
   }
 
   const { email } = parsed.data;
+  const supabase = getSupabaseAdmin();
 
-  // For now: log it and return success.
-  // TODO: replace with a real provider. Pick one and drop the stub.
-  console.log("[waitlist] signup:", email);
+  const { error } = await supabase.from("waitlist_signups").insert({
+    email,
+    source: "site",
+    referrer: req.headers.get("referer"),
+    user_agent: req.headers.get("user-agent"),
+    ip: clientIp(req),
+  });
 
-  /* ---------- Formspree example ----------
-  const formId = process.env.FORMSPREE_FORM_ID;
-  if (formId) {
-    const r = await fetch(`https://formspree.io/f/${formId}`, {
-      method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
-    if (!r.ok) {
-      return NextResponse.json({ ok: false, error: "Try again in a sec." }, { status: 502 });
+  if (error) {
+    // Postgres unique-violation: idempotent success — they're already on the list.
+    if (error.code === "23505") {
+      return NextResponse.json({ ok: true, alreadyOnList: true });
     }
+    console.error("[waitlist] insert failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "Couldn't save that — try again in a sec." },
+      { status: 500 }
+    );
   }
-  */
-
-  /* ---------- ConvertKit example ----------
-  const apiKey = process.env.CONVERTKIT_API_KEY;
-  const formId = process.env.CONVERTKIT_FORM_ID;
-  if (apiKey && formId) {
-    const r = await fetch(`https://api.convertkit.com/v3/forms/${formId}/subscribe`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ api_key: apiKey, email }),
-    });
-    if (!r.ok) {
-      return NextResponse.json({ ok: false, error: "Try again in a sec." }, { status: 502 });
-    }
-  }
-  */
 
   return NextResponse.json({ ok: true });
 }

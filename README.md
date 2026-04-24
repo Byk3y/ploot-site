@@ -61,7 +61,8 @@ All optional. Copy `.env.example` to `.env.local` and fill in whatever you need.
 | `APP_STORE_URL` | After iOS launch | When set, the hero swaps the "soon" pill for a real App Store link pointing here. When unset, it shows "soon" and scrolls to the waitlist. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Production | When set, injects the Plausible script tag (`<script data-domain="…" src="https://plausible.io/js/script.js">`) into `<head>`. No SDK. |
 | `NEXT_PUBLIC_SITE_URL` | Production | Base URL used for absolute OG/metadata. Defaults to `https://ploot.app`. |
-| `WAITLIST_PROVIDER` | When you pick one | Currently just a label — the route handler logs to console. Swap in Formspree / ConvertKit / Supabase per the TODO block in `app/api/waitlist/route.ts`. |
+| `SUPABASE_URL` | Production | The Supabase project URL (e.g. `https://abc123.supabase.co`). Used server-side by `/api/waitlist` to insert signups. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Production | Service-role key — **server-only, never expose to the browser**. Bypasses RLS to insert into `public.waitlist_signups`. Get it from Supabase → Project Settings → API. |
 
 ---
 
@@ -98,7 +99,23 @@ All optional. Copy `.env.example` to `.env.local` and fill in whatever you need.
 
 ## Waitlist wiring
 
-`app/api/waitlist/route.ts` is the stub. It validates the email with Zod and currently logs to console + returns `{ ok: true }`. The file has commented-out `Formspree` and `ConvertKit` examples — uncomment one and set the matching env vars.
+`app/api/waitlist/route.ts` validates the payload with Zod and inserts into `public.waitlist_signups` in Supabase via the service-role key (bypasses RLS). The table has zero RLS policies for `anon` / `authenticated` — only the server route handler can write or read it.
+
+The schema (`supabase/migrations/20260424090000_create_waitlist_signups.sql`):
+
+| column | type | notes |
+| --- | --- | --- |
+| `id` | `uuid` | primary key, `gen_random_uuid()` |
+| `email` | `citext` | unique, case-insensitive |
+| `source` | `text` | defaults to `'site'` |
+| `referrer` | `text` | from `Referer` header |
+| `user_agent` | `text` | from `User-Agent` header |
+| `ip` | `inet` | from `X-Forwarded-For` / `X-Real-IP` |
+| `created_at` | `timestamptz` | defaults to `now()` |
+
+A duplicate email returns `200 { ok: true, alreadyOnList: true }` so the form stays idempotent — users who re-submit see success rather than an error.
+
+Reading the list: query from the Supabase dashboard, or use the service role from a separate admin tool. Do not expose this table via the public anon key.
 
 ---
 
@@ -107,10 +124,10 @@ All optional. Copy `.env.example` to `.env.local` and fill in whatever you need.
 1. Push this repo to GitHub.
 2. On vercel.com, "Add New → Project", import the repo. Framework preset auto-detects as Next.js.
 3. In **Project Settings → Environment Variables**, set:
-   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (e.g. `ploot.app`)
-   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://ploot.app`)
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (required for the waitlist).
+   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (e.g. `ploot.app`).
+   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://ploot.app`).
    - Leave `APP_STORE_URL` unset until you ship.
-   - Add your waitlist provider secret when you wire one up (e.g. `FORMSPREE_FORM_ID`).
 4. Deploy. The first build produces `/og` (OG image via `next/og`), favicon, and static blog pages.
 5. Point your domain at the Vercel deployment.
 

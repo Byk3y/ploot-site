@@ -10,6 +10,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .vercel
+
+# MCP config — holds a Supabase bearer token. Do not commit.
+.mcp.json
 # Next generates this; keep it tracked so CI builds don't warn.
 # next-env.d.ts
 .vscode
