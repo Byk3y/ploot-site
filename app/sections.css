@@ -468,6 +468,18 @@
 .feature-card.forest { background: var(--ploot-forest-100); }
 .feature-card.sky { background: var(--ploot-sky-100); }
 
+/* In cocoa mode the pastel card backgrounds stay light, so the heading,
+   body, and time-of-day labels need ink — not the cocoa cream foreground.
+   The inner .demo block keeps using theme tokens (it's a fake phone screen). */
+[data-theme="cocoa"] .feature-card,
+[data-theme="cocoa"] .feature-card h3 {
+  color: #1a1410;
+}
+[data-theme="cocoa"] .feature-card p,
+[data-theme="cocoa"] .feature-card .time-of-day {
+  color: #3d3528;
+}
+
 /* ---------- COCOA ---------- */
 .cocoa-section {
   background: #3a2a20;
@@ -558,6 +570,21 @@
 .voice-card.small-2 { grid-column: span 5; }
 .voice-card.small-3 { grid-column: span 7; background: var(--ploot-forest-100); }
 
+/* Voice cards with pastel backgrounds need ink text in cocoa mode too.
+   .small-2 keeps the theme-aware bg-elevated background, so it stays as-is. */
+[data-theme="cocoa"] .voice-card.big,
+[data-theme="cocoa"] .voice-card.big .quote,
+[data-theme="cocoa"] .voice-card.small-1,
+[data-theme="cocoa"] .voice-card.small-1 .quote,
+[data-theme="cocoa"] .voice-card.small-3,
+[data-theme="cocoa"] .voice-card.small-3 .quote {
+  color: #1a1410;
+}
+[data-theme="cocoa"] .voice-card.small-1 .context,
+[data-theme="cocoa"] .voice-card.small-3 .context {
+  color: #5b5245;
+}
+
 @media (max-width: 860px) {
   .voice-grid { grid-template-columns: 1fr; }
   .voice-card, .voice-card.big, .voice-card.small-1,
@@ -572,6 +599,12 @@
   border-top: 2px solid var(--border-ink);
 }
 @media (max-width: 720px) { .pricing { padding: 64px 0; } }
+
+/* In cocoa mode the section ink-100 stays cream, which would clash with the
+   cocoa cards. Drop to bg-sunken so cards sit elevated above the section. */
+[data-theme="cocoa"] .pricing {
+  background: var(--bg-sunken);
+}
 
 .pricing-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
 .pricing-head .display-md { margin-top: 16px; margin-bottom: 12px; }
@@ -1285,6 +1318,11 @@
   box-shadow: var(--shadow-pop-lg);
   color: var(--ploot-ink-50);
 }
+
+/* The subscribe block has a fixed clay-100 background, so its text needs ink
+   in cocoa too — otherwise the cream foreground vanishes against the pastel. */
+[data-theme="cocoa"] .subscribe h3 { color: #1a1410; }
+[data-theme="cocoa"] .subscribe p { color: #3d3528; }
 
 /* ---------- LEGAL pages ---------- */
 .legal {

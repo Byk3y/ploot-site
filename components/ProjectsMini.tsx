@@ -40,7 +40,7 @@ export function ProjectsMini() {
             }}
           >
             <div style={{ fontSize: 16, marginBottom: 4 }}>{p.emoji}</div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg1)" }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1410" }}>
               {p.name}
             </div>
             <div
